@@ -1,0 +1,31 @@
+# 默认忽略所有文件，仅保留 Markdown 报告、必要的 MATLAB/Simulink 文件和必要的结果数据
+/*
+!.gitignore
+!/README.md
+
+# ===== 必要的 MATLAB / Simulink 文件 =====
+!/sim/
+/sim/*
+!/sim/MIMO_OFDM_Detection.slx
+!/sim/mimo_ofdm_detection.m
+!/sim/run_mimo_ofdm_sweep.m
+!/sim/fcn/
+/sim/fcn/*
+!/sim/fcn/*.m
+
+# ===== 必要的数据结果与图件 =====
+!/results/
+/results/*
+!/results/ber_results.csv
+!/results/simulation_summary.txt
+!/figures/
+/figures/*
+!/figures/*.png
+
+# ===== 以下保持忽略（由默认规则覆盖） =====
+# *.doc / *.docx   最终 Word 报告、模板与旧版本报告（仓库中只保留 README.md 版本）
+# backup/           原始模板与旧版本报告
+# specs/            Spec Kit 规格文档
+# .specify/ .omp/   Spec Kit 与 agent 配置
+# report/           正文 docx 构建脚本
+# sim/slprj/        Simulink 编译缓存
