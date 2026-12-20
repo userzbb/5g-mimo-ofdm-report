@@ -1,0 +1,138 @@
+<mxfile host="Electron">
+  <diagram id="y1Q_SssKMb5Z_T2KG-6L" name="Page-1">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&lt;b&gt;检测模块 Detect_ZF_MMSE&lt;/b&gt;&#xa;读取 &lt;i&gt;y&lt;/i&gt;、&lt;i&gt;H&lt;/i&gt;&lt;sub&gt;flat&lt;/sub&gt;、bits 与 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;、&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;、ModOrder、snr_dB" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="&lt;b&gt;检测模块 Detect_ZF_MMSE&lt;/b&gt;&#xa;读取 &lt;i&gt;y&lt;/i&gt;、&lt;i&gt;H&lt;/i&gt;&lt;sub&gt;flat&lt;/sub&gt;、bits 与 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;、&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;、ModOrder、snr_dB" id="2">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="898" x="57" y="8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="重排向量为矩阵：&lt;i&gt;H&lt;/i&gt; 为 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;×&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;×&lt;i&gt;K&lt;/i&gt;，&lt;i&gt;y&lt;/i&gt; 为 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;×&lt;i&gt;K&lt;/i&gt;&#xa;计算 Gram 矩阵 &lt;i&gt;G&lt;/i&gt; = &lt;i&gt;H&lt;/i&gt;&lt;sup&gt;H&lt;/sup&gt;&lt;i&gt;H&lt;/i&gt; 与 &lt;i&gt;HH&lt;/i&gt; = &lt;i&gt;H&lt;/i&gt;&lt;sup&gt;H&lt;/sup&gt;" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="重排向量为矩阵：&lt;i&gt;H&lt;/i&gt; 为 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;×&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;×&lt;i&gt;K&lt;/i&gt;，&lt;i&gt;y&lt;/i&gt; 为 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;×&lt;i&gt;K&lt;/i&gt;&#xa;计算 Gram 矩阵 &lt;i&gt;G&lt;/i&gt; = &lt;i&gt;H&lt;/i&gt;&lt;sup&gt;H&lt;/sup&gt;&lt;i&gt;H&lt;/i&gt; 与 &lt;i&gt;HH&lt;/i&gt; = &lt;i&gt;H&lt;/i&gt;&lt;sup&gt;H&lt;/sup&gt;" id="3">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="995" x="8" y="131" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;ZF 分支&lt;/b&gt;&#xa;求解 &lt;i&gt;G&lt;/i&gt;·&lt;i&gt;W&lt;/i&gt;&lt;sub&gt;ZF&lt;/sub&gt; = &lt;i&gt;HH&lt;/i&gt;&#xa;（不进行对角加载）" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="&lt;b&gt;ZF 分支&lt;/b&gt;&#xa;求解 &lt;i&gt;G&lt;/i&gt;·&lt;i&gt;W&lt;/i&gt;&lt;sub&gt;ZF&lt;/sub&gt; = &lt;i&gt;HH&lt;/i&gt;&#xa;（不进行对角加载）" id="4">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="93" width="427" x="27" y="254" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;MMSE 分支&lt;/b&gt;&#xa;先令 &lt;i&gt;G&lt;/i&gt; = &lt;i&gt;G&lt;/i&gt; + σ&lt;sup&gt;2&lt;/sup&gt;·&lt;i&gt;I&lt;/i&gt;&lt;sub&gt;Nt&lt;/sub&gt;&#xa;再求解 &lt;i&gt;G&lt;/i&gt;·&lt;i&gt;W&lt;/i&gt;&lt;sub&gt;MMSE&lt;/sub&gt; = &lt;i&gt;HH&lt;/i&gt;" mermaidId="n:D" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="&lt;b&gt;MMSE 分支&lt;/b&gt;&#xa;先令 &lt;i&gt;G&lt;/i&gt; = &lt;i&gt;G&lt;/i&gt; + σ&lt;sup&gt;2&lt;/sup&gt;·&lt;i&gt;I&lt;/i&gt;&lt;sub&gt;Nt&lt;/sub&gt;&#xa;再求解 &lt;i&gt;G&lt;/i&gt;·&lt;i&gt;W&lt;/i&gt;&lt;sub&gt;MMSE&lt;/sub&gt; = &lt;i&gt;HH&lt;/i&gt;" id="5">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="93" width="533" x="504" y="254" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="对 &lt;i&gt;K&lt;/i&gt; = 64000 列并行执行 Gauss-Jordan 消元&#xa;（主元归一化 + 逐行消去），得到 &lt;i&gt;W&lt;/i&gt;&lt;sub&gt;ZF&lt;/sub&gt; 与 &lt;i&gt;W&lt;/i&gt;&lt;sub&gt;MMSE&lt;/sub&gt;" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="对 &lt;i&gt;K&lt;/i&gt; = 64000 列并行执行 Gauss-Jordan 消元&#xa;（主元归一化 + 逐行消去），得到 &lt;i&gt;W&lt;/i&gt;&lt;sub&gt;ZF&lt;/sub&gt; 与 &lt;i&gt;W&lt;/i&gt;&lt;sub&gt;MMSE&lt;/sub&gt;" id="6">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="691" x="160" y="397" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="线性均衡 x̂ = &lt;i&gt;W&lt;/i&gt;·&lt;i&gt;y&lt;/i&gt;（ZF 与 MMSE 分别执行）" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="线性均衡 x̂ = &lt;i&gt;W&lt;/i&gt;·&lt;i&gt;y&lt;/i&gt;（ZF 与 MMSE 分别执行）" id="7">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="54" width="479" x="266" y="520" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="方形 QAM 硬判决：实部、虚部乘以 scale 后四舍五入并限幅" mermaidId="n:G" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="方形 QAM 硬判决：实部、虚部乘以 scale 后四舍五入并限幅" id="8">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="54" width="483" x="264" y="624" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按 Gray 逆映射恢复二进制比特" mermaidId="n:H" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="按 Gray 逆映射恢复二进制比特" id="9">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="54" width="279" x="366" y="728" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="与发送比特逐位比较&#xa;BER = 错误比特数 / (&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt; × log&lt;sub&gt;2&lt;/sub&gt;&lt;i&gt;M&lt;/i&gt; × &lt;i&gt;K&lt;/i&gt;)" mermaidId="n:I" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="与发送比特逐位比较&#xa;BER = 错误比特数 / (&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt; × log&lt;sub&gt;2&lt;/sub&gt;&lt;i&gt;M&lt;/i&gt; × &lt;i&gt;K&lt;/i&gt;)" id="10">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="651" x="180" y="832" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="输出 berZF、berMMSE 标量&#xa;以及 constZF、constMMSE（前 2000 个均衡符号）" mermaidId="n:J" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="输出 berZF、berMMSE 标量&#xa;以及 constZF、constMMSE（前 2000 个均衡符号）" id="11">
+          <mxCell parent="1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="63" width="393" x="309" y="955" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;B#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="12">
+          <mxCell edge="1" parent="1" source="2" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;C#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.34;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="13">
+          <mxCell edge="1" parent="1" source="3" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.34;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="241" y="229" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;D#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.66;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="14">
+          <mxCell edge="1" parent="1" source="3" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.66;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="771" y="229" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:C-&gt;E#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.27;entryY=0;" mermaidBaseValue="" id="15">
+          <mxCell edge="1" parent="1" source="4" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.27;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="241" y="372" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:D-&gt;E#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.73;entryY=0;" mermaidBaseValue="" id="16">
+          <mxCell edge="1" parent="1" source="5" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.73;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="771" y="372" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E-&gt;F#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="17">
+          <mxCell edge="1" parent="1" source="6" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:F-&gt;G#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="18">
+          <mxCell edge="1" parent="1" source="7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:G-&gt;H#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="19">
+          <mxCell edge="1" parent="1" source="8" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:H-&gt;I#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="20">
+          <mxCell edge="1" parent="1" source="9" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:I-&gt;J#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="21">
+          <mxCell edge="1" parent="1" source="10" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="11">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

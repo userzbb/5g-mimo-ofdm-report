@@ -1,0 +1,162 @@
+<mxfile host="Electron">
+  <diagram id="h-gsLwOujruPAv-UMrpF" name="Page-1">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="开始：读取仿真参数配置" mermaidId="n:A" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="开始：读取仿真参数配置" id="2">
+          <mxCell parent="1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="39" width="200" x="516" y="8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="按完整路径加载 Simulink 模型 MIMO_OFDM_Detection.slx&#xa;（五个 Constant 参数块保存可调参数）" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="按完整路径加载 Simulink 模型 MIMO_OFDM_Detection.slx&#xa;（五个 Constant 参数块保存可调参数）" id="3">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="469" x="381" y="97" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="遍历全部参数组合：2 种天线配置 × 3 种调制 × 13 个 SNR&#xa;2×2 与 4×4；QPSK / 16QAM / 64QAM；0:2:24 dB，共 78 组" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="遍历全部参数组合：2 种天线配置 × 3 种调制 × 13 个 SNR&#xa;2×2 与 4×4；QPSK / 16QAM / 64QAM；0:2:24 dB，共 78 组" id="4">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="480" x="376" y="220" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="对每组配置创建 Simulink.SimulationInput&#xa;用 setBlockParameter 更新 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;、&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;、ModOrder、snr_dB、seed" mermaidId="n:D" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="对每组配置创建 Simulink.SimulationInput&#xa;用 setBlockParameter 更新 &lt;i&gt;N&lt;/i&gt;&lt;sub&gt;t&lt;/sub&gt;、&lt;i&gt;N&lt;/i&gt;&lt;sub&gt;r&lt;/sub&gt;、ModOrder、snr_dB、seed" id="5">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="787" x="8" y="343" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="调用 sim(in) 运行模型，从 5 个 Outport 读取&#xa;berZF、berMMSE、constTx、constZF、constMMSE" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="调用 sim(in) 运行模型，从 5 个 Outport 读取&#xa;berZF、berMMSE、constTx、constZF、constMMSE" id="6">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="416" x="194" y="466" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="全部完成后写入 results/ber_results.csv 与仿真摘要&#xa;并绘制 BER 曲线、星座图和系统框图" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="全部完成后写入 results/ber_results.csv 与仿真摘要&#xa;并绘制 BER 曲线、星座图和系统框图" id="7">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="426" x="189" y="589" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="自动趋势校核：MMSE ≤ ZF、BER 随 SNR 下降、&#xa;高阶调制 BER 更高、固定种子下结果可复现" mermaidId="n:G" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="自动趋势校核：MMSE ≤ ZF、BER 随 SNR 下降、&#xa;高阶调制 BER 更高、固定种子下结果可复现" id="8">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="73" width="395" x="204" y="712" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="与独立 MATLAB 参考实现对比，确认趋势一致" mermaidId="n:H" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="与独立 MATLAB 参考实现对比，确认趋势一致" id="9">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="54" width="381" x="211" y="835" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="全部校核&#xa;通过？" mermaidId="n:I" mermaidBaseStyle="rhombus;html=1;strokeWidth=1;whiteSpace=wrap;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="全部校核&#xa;通过？" id="10">
+          <mxCell parent="1" style="rhombus;html=1;strokeWidth=1.4;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="118" width="118" x="342" y="939" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="是：输出最终数据与图件，完成仿真" mermaidId="n:J" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="是：输出最终数据与图件，完成仿真" id="11">
+          <mxCell parent="1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="39" width="280" x="244" y="1134" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="否：定位异常配置，检查模型参数并修正" mermaidId="n:K" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="否：定位异常配置，检查模型参数并修正" id="12">
+          <mxCell parent="1" style="html=1;whiteSpace=wrap;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
+            <mxGeometry height="54" width="348" x="642" y="1126" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;B#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="13">
+          <mxCell edge="1" parent="1" source="2" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;C#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="14">
+          <mxCell edge="1" parent="1" source="3" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:C-&gt;D#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.24;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="15">
+          <mxCell edge="1" parent="1" source="4" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.24;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="402" y="318" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:D-&gt;E#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="16">
+          <mxCell edge="1" parent="1" source="5" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E-&gt;F#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="17">
+          <mxCell edge="1" parent="1" source="6" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="7">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:F-&gt;G#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="18">
+          <mxCell edge="1" parent="1" source="7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:G-&gt;H#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="19">
+          <mxCell edge="1" parent="1" source="8" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:H-&gt;I#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.51;entryY=0;" mermaidBaseValue="" id="20">
+          <mxCell edge="1" parent="1" source="9" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.51;entryY=0;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="是" mermaidId="e:I-&gt;J#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=0.41;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="是" id="21">
+          <mxCell edge="1" parent="1" source="10" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=SimSun;fontColor=#000000;exitX=0.41;exitY=1;entryX=0.5;entryY=0;" target="11">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="384" y="1092" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="否" mermaidId="e:I-&gt;K#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);html=1;fontSize=16;labelBackgroundColor=light-dark(#E8E8E88D,#2a2a2a8D);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontColor=light-dark(#333333,#cccccc);exitX=1;exitY=0.74;entryX=0.23;entryY=0;" mermaidBaseValue="否" id="22">
+          <mxCell edge="1" parent="1" source="10" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#ffffff;fontFamily=SimSun;fontColor=#000000;exitX=1;exitY=0.74;entryX=0.23;entryY=0;" target="12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="602" y="1092" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:K-&gt;C#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.52;exitY=0;entryX=0.76;entryY=1;" mermaidBaseValue="" id="23">
+          <mxCell edge="1" parent="1" source="12" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=#000000;exitX=0.52;exitY=0;entryX=0.76;entryY=1;fontColor=#000000;fontFamily=SimSun;fontSize=13;labelBackgroundColor=#ffffff;" target="4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="830" y="1092" />
+                <mxPoint x="830" y="998" />
+                <mxPoint x="830" y="914" />
+                <mxPoint x="830" y="862" />
+                <mxPoint x="830" y="810" />
+                <mxPoint x="830" y="749" />
+                <mxPoint x="830" y="687" />
+                <mxPoint x="830" y="626" />
+                <mxPoint x="830" y="564" />
+                <mxPoint x="830" y="503" />
+                <mxPoint x="830" y="441" />
+                <mxPoint x="830" y="380" />
+                <mxPoint x="830" y="318" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
