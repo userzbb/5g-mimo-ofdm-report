@@ -44,7 +44,7 @@
             <mxGeometry height="170" width="170" x="415" y="865" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject label="是：输出 BER 曲线、星座图、CSV 数据表&#xa;并撰写实训报告" mermaidId="n:I" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="是：输出 BER 曲线、星座图、CSV 数据表&#xa;并撰写实训报告" id="10">
+        <UserObject label="是：输出 BER 曲线、星座图、CSV 数据表" mermaidId="n:I" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1;fillColor=light-dark(#ECECFF,#1f2020);strokeColor=light-dark(#9370DB,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="是：输出 BER 曲线、星座图、CSV 数据表" id="10">
           <mxCell parent="1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=1.4;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontFamily=SimSun;fontSize=15;" vertex="1">
             <mxGeometry height="63" width="329" x="336" y="1103" as="geometry" />
           </mxCell>
